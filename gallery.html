@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Skyline Global</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+        }
+
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 20px;
+            padding: 50px 0;
+        }
+
+        .gallery-item {
+            margin-bottom: 20px;
+            break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-content {
+            text-align: center;
+            color: white;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-content {
+            transform: translateY(0);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">SKYLINE<span>GLOBAL</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tickets.html" class="btn btn-primary" style="padding: 8px 20px;">Get Tickets</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 class="glow-text">Moments in Time</h1>
+        <p>Relive the magic of our past events</p>
+    </div>
+
+    <section class="container">
+        <div class="gallery-grid">
+            <!-- Item 1 -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Concert Crowd">
+                <div class="gallery-overlay">
+                    <div class="gallery-content">
+                        <h3>Electric Vibes 2024</h3>
+                        <p>Colombo Arena</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Singer">
+                <div class="gallery-overlay">
+                    <div class="gallery-content">
+                        <h3>Unplugged Sessions</h3>
+                        <p>Mount Lavinia</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Festival">
+                <div class="gallery-overlay">
+                    <div class="gallery-content">
+                        <h3>Summer Fest</h3>
+                        <p>Hikkaduwa</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="DJ Set">
+                <div class="gallery-overlay">
+                    <div class="gallery-content">
+                        <h3>Neon Nights</h3>
+                        <p>Colombo</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 5 -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1459749411177-0473ef716089?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Stage Lights">
+                <div class="gallery-overlay">
+                    <div class="gallery-content">
+                        <h3>Rock Revolution</h3>
+                        <p>Kandy</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 6 -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Crowd Cheering">
+                <div class="gallery-overlay">
+                    <div class="gallery-content">
+                        <h3>EDM Blast</h3>
+                        <p>Negombo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="close-lightbox" onclick="toggleLightbox(false)">&times;</span>
+        <img id="lightbox-img" src="" alt="Full view">
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">SKYLINE<span>GLOBAL</span></a>
+                <p style="margin-top: 20px;">Creating unforgettable musical experiences across Sri Lanka since 2020.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul style="opacity: 0.8;">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="tickets.html">Get Tickets</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent-cyan); margin-right: 10px;"></i> 123
+                    Music Lane, Colombo 03, Sri Lanka</p>
+                <p><i class="fas fa-phone" style="color: var(--accent-cyan); margin-right: 10px;"></i> +94 11 234 5678
+                </p>
+                <p><i class="fas fa-envelope" style="color: var(--accent-cyan); margin-right: 10px;"></i>
+                    info@skylineglobal.lk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <form onsubmit="event.preventDefault(); alert('Subscribed!')"
+                    style="display: flex; gap: 10px; margin-top: 15px;">
+                    <input type="email" placeholder="Email Address"
+                        style="padding: 10px; border-radius: 5px; border: none; outline: none; flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 15px;"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Skyline Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            const imgParams = element.querySelector('img').src;
+            // Get higher res image if possible, for now just use the same src but removed crop params if logic existed, but unsplash handles size via url params.
+            // I'll just change w=800 to w=1600 for high res
+            const highRes = imgParams.replace('w=800', 'w=1600');
+            lightboxImg.src = highRes;
+            lightbox.classList.add('active');
+        }
+
+        function toggleLightbox(show) {
+            if (show) lightbox.classList.add('active');
+            else lightbox.classList.remove('active');
+        }
+
+        function closeLightbox(event) {
+            if (event.target === lightbox) {
+                toggleLightbox(false);
+            }
+        }
+    </script>
+</body>
+
+</html>

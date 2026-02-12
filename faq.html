@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ & Support | Skyline Global</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question i {
+            color: var(--accent-cyan);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            color: var(--text-secondary);
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 200px;
+            /* Approximate max height */
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .support-contact {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(0, 243, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid var(--accent-cyan);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">SKYLINE<span>GLOBAL</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tickets.html" class="btn btn-primary" style="padding: 8px 20px;">Get Tickets</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 class="glow-text">FAQ & Support</h1>
+        <p>Common questions answered</p>
+    </div>
+
+    <section class="container">
+        <div class="faq-container">
+            <h2 style="color: var(--accent-purple); margin-bottom: 30px;">Ticketing</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do I download my ticket?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    After booking, you will receive an email with your ticket PDF. You can also retrieve your ticket
+                    instantly on our "Get Tickets" page by entering your email address used during booking.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I get a refund?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Refunds are available up to 48 hours before the event start time. Please contact our support team
+                    with your booking reference to process a refund.
+                </div>
+            </div>
+
+            <h2 style="color: var(--accent-pink); margin-bottom: 30px; margin-top: 50px;">Events</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Are there age restrictions?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Most of our evening concerts are 18+. Family-friendly events like "Symphony in the Park" are open to
+                    all ages. Please check the specific event details page for age restrictions.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is parking available?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, VIP ticket holders usually get dedicated parking spots. General parking is available at all our
+                    venues on a first-come, first-served basis. TO make arriving easier, we recommend using ride-sharing
+                    services.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I bring food or drinks?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Outside food and beverages are generally not permitted. All our venues have a wide variety of food
+                    and drink stalls available.
+                </div>
+            </div>
+        </div>
+
+        <div class="support-contact">
+            <h3 style="margin-bottom: 15px;">Still have questions?</h3>
+            <p style="margin-bottom: 20px; color: var(--text-secondary);">Our support team is available 24/7 to assist
+                you.</p>
+            <a href="contact.html" class="btn btn-primary">Contact Support</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">SKYLINE<span>GLOBAL</span></a>
+                <p style="margin-top: 20px;">Creating unforgettable musical experiences across Sri Lanka since 2020.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul style="opacity: 0.8;">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="tickets.html">Get Tickets</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent-cyan); margin-right: 10px;"></i> 123
+                    Music Lane, Colombo 03, Sri Lanka</p>
+                <p><i class="fas fa-phone" style="color: var(--accent-cyan); margin-right: 10px;"></i> +94 11 234 5678
+                </p>
+                <p><i class="fas fa-envelope" style="color: var(--accent-cyan); margin-right: 10px;"></i>
+                    info@skylineglobal.lk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <form onsubmit="event.preventDefault(); alert('Subscribed!')"
+                    style="display: flex; gap: 10px; margin-top: 15px;">
+                    <input type="email" placeholder="Email Address"
+                        style="padding: 10px; border-radius: 5px; border: none; outline: none; flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 15px;"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Skyline Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Accordion Logic
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close others
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

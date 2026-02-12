@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Tickets | Skyline Global</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+        }
+
+        .ticket-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .booking-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 5px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .ticket-preview {
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: fit-content;
+        }
+
+        .price-summary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .total-price {
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .retrieval-section {
+            margin-top: 80px;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .ticket-result {
+            margin-top: 30px;
+        }
+
+        .ticket-card.success {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            text-align: left;
+            margin-top: 20px;
+            min-width: 300px;
+        }
+
+        @media (max-width: 768px) {
+            .ticket-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">SKYLINE<span>GLOBAL</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tickets.html" class="active btn btn-primary" style="padding: 8px 20px;">Get Tickets</a>
+                </li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 class="glow-text">Secure Your Spot</h1>
+        <p>Book tickets now and get ready for the experience of a lifetime</p>
+    </div>
+
+    <section class="container">
+        <div class="ticket-container">
+            <div class="booking-form">
+                <h2 style="margin-bottom: 30px; color: var(--accent-purple);">Book Tickets</h2>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label>Select Event</label>
+                        <select id="event-select" required>
+                            <option value="neon-nights" data-price="5000">Neon Nights: Colombo (LKR 5,000)</option>
+                            <option value="rock-wave" data-price="4500">Rock Wave Festival (LKR 4,500)</option>
+                            <option value="jazz-blues" data-price="6000">Jazz & Blues Evening (LKR 6,000)</option>
+                            <option value="symphony" data-price="3000">Symphony in the Park (LKR 3,000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+94 77 123 4567" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Ticket Type</label>
+                            <select id="ticket-type">
+                                <option value="general" data-multiplier="1">General Admission</option>
+                                <option value="vip" data-multiplier="2.5">VIP Access (2.5x)</option>
+                                <option value="student" data-multiplier="0.8">Student (0.8x)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                        </div>
+                    </div>
+
+                    <div class="price-summary">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>Total Price:</span>
+                            <span class="total-price" id="total-display">LKR 5,000</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 30px;">Proceed to
+                        Payment</button>
+                </form>
+            </div>
+
+            <div class="ticket-preview">
+                <h3 style="color: var(--accent-cyan); margin-bottom: 20px;">Event Details</h3>
+                <div id="preview-content">
+                    <img src="https://images.unsplash.com/photo-1459749411177-0473ef716089?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                        style="border-radius: 10px; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px;">Neon Nights: Colombo</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 10px;"><i class="far fa-calendar-alt"></i>
+                        March 15, 2026</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;"><i class="fas fa-map-marker-alt"></i>
+                        Colombo City Centre</p>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem;">Includes entry to the concert grounds, access to food stalls.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="retrieval-section">
+            <h2 style="margin-bottom: 20px;">Already Booked?</h2>
+            <p style="color: grey; margin-bottom: 30px;">Enter your email address to retrieve your ticket information.
+            </p>
+            <form id="ticket-retrieval-form" style="max-width: 500px; margin: 0 auto; display: flex; gap: 10px;">
+                <input type="email" id="retrieval-email" placeholder="Enter your email" required
+                    style="flex: 1; padding: 12px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white;">
+                <button type="submit" class="btn btn-primary">Find Ticket</button>
+            </form>
+            <div id="ticket-result" class="ticket-result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">SKYLINE<span>GLOBAL</span></a>
+                <p style="margin-top: 20px;">Creating unforgettable musical experiences across Sri Lanka since 2020.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul style="opacity: 0.8;">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="tickets.html">Get Tickets</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent-cyan); margin-right: 10px;"></i> 123
+                    Music Lane, Colombo 03, Sri Lanka</p>
+                <p><i class="fas fa-phone" style="color: var(--accent-cyan); margin-right: 10px;"></i> +94 11 234 5678
+                </p>
+                <p><i class="fas fa-envelope" style="color: var(--accent-cyan); margin-right: 10px;"></i>
+                    info@skylineglobal.lk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <form onsubmit="event.preventDefault(); alert('Subscribed!')"
+                    style="display: flex; gap: 10px; margin-top: 15px;">
+                    <input type="email" placeholder="Email Address"
+                        style="padding: 10px; border-radius: 5px; border: none; outline: none; flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 15px;"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Skyline Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Page specific logic for price calculation
+        const eventSelect = document.getElementById('event-select');
+        const ticketType = document.getElementById('ticket-type');
+        const quantity = document.getElementById('quantity');
+        const totalDisplay = document.getElementById('total-display');
+        const bookingForm = document.getElementById('booking-form');
+
+        function updatePrice() {
+            const basePrice = parseInt(eventSelect.options[eventSelect.selectedIndex].getAttribute('data-price'));
+            const multiplier = parseFloat(ticketType.options[ticketType.selectedIndex].getAttribute('data-multiplier'));
+            const qty = parseInt(quantity.value);
+
+            const total = Math.round(basePrice * multiplier * qty);
+            totalDisplay.innerText = `LKR ${total.toLocaleString()}`;
+        }
+
+        if (eventSelect && ticketType && quantity) {
+            eventSelect.addEventListener('change', updatePrice);
+            ticketType.addEventListener('change', updatePrice);
+            quantity.addEventListener('input', updatePrice);
+
+            // Check URL params for pre-selection
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventParam = urlParams.get('event');
+            if (eventParam) {
+                eventSelect.value = eventParam;
+                updatePrice();
+            }
+        }
+
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Booking Confirmed! A confirmation email has been sent.');
+                bookingForm.reset();
+                updatePrice();
+            });
+        }
+    </script>
+</body>
+
+</html>

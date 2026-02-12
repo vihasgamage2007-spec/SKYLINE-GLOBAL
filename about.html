@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Skyline Global</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-small {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin: 50px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-info h3 {
+            color: var(--accent-cyan);
+            margin-bottom: 5px;
+        }
+
+        .team-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">SKYLINE<span>GLOBAL</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tickets.html" class="btn btn-primary" style="padding: 8px 20px;">Get Tickets</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero-small">
+        <h1 class="glow-text" style="font-size: 3rem;">Who We Are</h1>
+    </div>
+
+    <section class="container">
+        <div class="mission-vision">
+            <div>
+                <h2 style="color: var(--accent-purple); margin-bottom: 20px;">Our Mission</h2>
+                <p>To redefine the concert experience in Sri Lanka by blending world-class music, cutting-edge
+                    technology, and immersive atmospheres. We strive to connect people through the universal language of
+                    rhythm and melody.</p>
+            </div>
+            <div>
+                <h2 style="color: var(--accent-pink); margin-bottom: 20px;">Our Story</h2>
+                <p>Founded in 2020 by a group of passionate music enthusiasts, Skyline Global started as a small
+                    underground event organizer. Today, we are proud to be the driving force behind some of the island's
+                    biggest music festivals, bringing global talent to local stages.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container"
+        style="background: rgba(255,255,255,0.02); padding: 50px; border-radius: 20px; text-align: center;">
+        <h2 class="section-title">Meet The <span style="color: var(--accent-cyan);">Team</span></h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');">
+                </div>
+                <div class="team-info">
+                    <h3>Arjun Perera</h3>
+                    <p>Founder & CEO</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');">
+                </div>
+                <div class="team-info">
+                    <h3>Sarah De Silva</h3>
+                    <p>Creative Director</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');">
+                </div>
+                <div class="team-info">
+                    <h3>Kasun Rajipaksa</h3>
+                    <p>Event Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">SKYLINE<span>GLOBAL</span></a>
+                <p style="margin-top: 20px;">Creating unforgettable musical experiences across Sri Lanka since 2020.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul style="opacity: 0.8;">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="tickets.html">Get Tickets</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent-cyan); margin-right: 10px;"></i> 123
+                    Music Lane, Colombo 03, Sri Lanka</p>
+                <p><i class="fas fa-phone" style="color: var(--accent-cyan); margin-right: 10px;"></i> +94 11 234 5678
+                </p>
+                <p><i class="fas fa-envelope" style="color: var(--accent-cyan); margin-right: 10px;"></i>
+                    info@skylineglobal.lk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <form onsubmit="event.preventDefault(); alert('Subscribed!')"
+                    style="display: flex; gap: 10px; margin-top: 15px;">
+                    <input type="email" placeholder="Email Address"
+                        style="padding: 10px; border-radius: 5px; border: none; outline: none; flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 15px;"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Skyline Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

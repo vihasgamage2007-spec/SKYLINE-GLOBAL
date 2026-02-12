@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | Skyline Global</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+        }
+
+        .event-filter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--text-secondary);
+            color: var(--text-secondary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .event-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .event-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-details {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .event-meta i {
+            color: var(--accent-purple);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .past-events {
+            margin-top: 80px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">SKYLINE<span>GLOBAL</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tickets.html" class="btn btn-primary" style="padding: 8px 20px;">Get Tickets</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1 class="glow-text">Upcoming Concerts</h1>
+        <p>Book your tickets for the hottest events in town</p>
+    </div>
+
+    <section class="container">
+        <div class="event-filter">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">EDM</button>
+            <button class="filter-btn">Rock</button>
+            <button class="filter-btn">Jazz</button>
+            <button class="filter-btn">Pop</button>
+        </div>
+
+        <div class="grid-3" id="events-grid">
+            <!-- Event 1 -->
+            <article class="event-card">
+                <div class="event-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1459749411177-0473ef716089?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                    <div
+                        style="position: absolute; top: 15px; right: 15px; background: var(--accent-pink); color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;">
+                        SELLING FAST</div>
+                </div>
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="far fa-calendar-alt"></i> Mar 15, 2026</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Colombo</span>
+                    </div>
+                    <h3 class="event-title">Neon Nights: Colombo</h3>
+                    <p style="color: grey; margin-bottom: 20px; flex: 1;">Experience the electrifying beats of
+                        international DJs under the stars.</p>
+                    <a href="tickets.html?event=neon-nights" class="btn btn-primary"
+                        style="width: 100%; text-align: center;">Book Ticket</a>
+                </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article class="event-card">
+                <div class="event-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1533174072545-e8d4aa97edf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                </div>
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="far fa-calendar-alt"></i> Apr 02, 2026</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Galle Face</span>
+                    </div>
+                    <h3 class="event-title">Rock Wave Festival</h3>
+                    <p style="color: grey; margin-bottom: 20px; flex: 1;">Three days of pure rock and roll on the
+                        beaches of Galle.</p>
+                    <a href="tickets.html?event=rock-wave" class="btn btn-primary"
+                        style="width: 100%; text-align: center;">Book Ticket</a>
+                </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article class="event-card">
+                <div class="event-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                </div>
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="far fa-calendar-alt"></i> May 20, 2026</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Lotus Tower</span>
+                    </div>
+                    <h3 class="event-title">Jazz & Blues Evening</h3>
+                    <p style="color: grey; margin-bottom: 20px; flex: 1;">A sophisticated night of soulful melodies at
+                        the Lotus Tower.</p>
+                    <a href="tickets.html?event=jazz-blues" class="btn btn-primary"
+                        style="width: 100%; text-align: center;">Book Ticket</a>
+                </div>
+            </article>
+
+            <!-- Event 4 -->
+            <article class="event-card">
+                <div class="event-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1514525253440-b393452e8d26?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                </div>
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="far fa-calendar-alt"></i> Jun 10, 2026</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Nelum Pokuna</span>
+                    </div>
+                    <h3 class="event-title">Symphony in the Park</h3>
+                    <p style="color: grey; margin-bottom: 20px; flex: 1;">A classical evening with the National
+                        Philharmonic Orchestra.</p>
+                    <a href="tickets.html?event=symphony" class="btn btn-primary"
+                        style="width: 100%; text-align: center;">Book Ticket</a>
+                </div>
+            </article>
+
+            <!-- Event 5 -->
+            <article class="event-card">
+                <div class="event-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1493225255756-d9584f8606e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                </div>
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="far fa-calendar-alt"></i> Jul 05, 2026</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Kandy</span>
+                    </div>
+                    <h3 class="event-title">Hill Country Beats</h3>
+                    <p style="color: grey; margin-bottom: 20px; flex: 1;">Electronic music festival in the lush hills of
+                        Kandy.</p>
+                    <a href="tickets.html?event=hill-country" class="btn btn-primary"
+                        style="width: 100%; text-align: center;">Book Ticket</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">SKYLINE<span>GLOBAL</span></a>
+                <p style="margin-top: 20px;">Creating unforgettable musical experiences across Sri Lanka since 2020.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul style="opacity: 0.8;">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="tickets.html">Get Tickets</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent-cyan); margin-right: 10px;"></i> 123
+                    Music Lane, Colombo 03, Sri Lanka</p>
+                <p><i class="fas fa-phone" style="color: var(--accent-cyan); margin-right: 10px;"></i> +94 11 234 5678
+                </p>
+                <p><i class="fas fa-envelope" style="color: var(--accent-cyan); margin-right: 10px;"></i>
+                    info@skylineglobal.lk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <form onsubmit="event.preventDefault(); alert('Subscribed!')"
+                    style="display: flex; gap: 10px; margin-top: 15px;">
+                    <input type="email" placeholder="Email Address"
+                        style="padding: 10px; border-radius: 5px; border: none; outline: none; flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 15px;"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Skyline Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
